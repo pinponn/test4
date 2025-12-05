@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Grand Hotel | Luxury Stays & Bookings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Colors */
+            --primary: #0c4a6e;
+            --primary-light: #0369a1;
+            --secondary: #f59e0b;
+            --accent: #7dd3fc;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --shadow: rgba(0, 0, 0, 0.1);
+            
+            /* Animation Speeds */
+            --transition-fast: 0.3s;
+            --transition-medium: 0.5s;
+            --transition-slow: 0.8s;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+        
+        .dark-mode {
+            /* Dark Theme Colors */
+            --primary: #7dd3fc;
+            --primary-light: #bae6fd;
+            --secondary: #fbbf24;
+            --accent: #0ea5e9;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --card-bg: #1e293b;
+            --border: #374151;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.6;
+            transition: background-color var(--transition-medium), color var(--transition-medium);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--bg);
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: all var(--transition-medium);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            padding: var(--spacing-xs) 0;
+            transition: color var(--transition-fast);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width var(--transition-fast);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .theme-toggle:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 100px;
+            padding-bottom: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-sm);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp var(--transition-slow) forwards;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp var(--transition-slow) 0.3s forwards;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Forms */
+        .form-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--shadow);
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            transition: all var(--transition-medium);
+        }
+        
+        .form-toggle {
+            display: flex;
+            margin-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .form-tab {
+            flex: 1;
+            padding: var(--spacing-sm);
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        
+        .form-tab.active {
+            color: var(--primary);
+        }
+        
+        .form-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .form {
+            display: none;
+            animation: fadeIn var(--transition-medium) forwards;
+        }
+        
+        .form.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .form-group {
+            flex: 1 1 200px;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(12, 74, 110, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #eab308;
+        }
+        
+        /* Booking Status */
+        .booking-status {
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            display: none;
+            animation: fadeIn var(--transition-medium) forwards;
+        }
+        
+        .booking-status.active {
+            display: block;
+        }
+        
+        .status-success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .status-error {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .status-processing {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        /* Rooms Section */
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .room-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all var(--transition-medium);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .room-card.animated {
+            animation: cardAppear 0.6s forwards;
+        }
+        
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+        
+        .room-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .room-card:hover .room-img {
+            transform: scale(1.05);
+        }
+        
+        .room-content {
+            padding: var(--spacing-md);
+        }
+        
+        .room-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text);
+        }
+        
+        .room-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+            color: var(--text);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: 0 5px 15px var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all var(--transition-medium);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .form-container {
+                padding: var(--spacing-md);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                flex: 1 1 100%;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-1 { margin-top: var(--spacing-xs); }
+        .mt-2 { margin-top: var(--spacing-sm); }
+        .mt-3 { margin-top: var(--spacing-md); }
+        .mt-4 { margin-top: var(--spacing-lg); }
+        
+        .mb-1 { margin-bottom: var(--spacing-xs); }
+        .mb-2 { margin-bottom: var(--spacing-sm); }
+        .mb-3 { margin-bottom: var(--spacing-md); }
+        .mb-4 { margin-bottom: var(--spacing-lg); }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transform: translateX(150%);
+            transition: transform var(--transition-medium);
+            z-index: 1001;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                Aurora Grand
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#rooms">Rooms & Suites</a>
+                <a href="#booking">Booking</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-secondary" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Experience Luxury at Aurora Grand Hotel</h1>
+                <p>Discover unparalleled comfort and world-class service in the heart of the city. Your perfect stay awaits.</p>
+            </div>
+            
+            <!-- Forms Container -->
+            <div class="form-container" id="booking">
+                <div class="form-toggle">
+                    <button class="form-tab active" data-form="booking-form">Book a Room</button>
+                    <button class="form-tab" data-form="login-form">Guest Login</button>
+                </div>
+                
+                <!-- Booking Form -->
+                <form id="bookingForm" class="form active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn">Check-in Date</label>
+                            <input type="date" id="checkIn" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Check-out Date</label>
+                            <input type="date" id="checkOut" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="roomType">Room Type</label>
+                            <select id="roomType" class="form-control" required>
+                                <option value="">Select a room type</option>
+                                <option value="deluxe">Deluxe Room - $199/night</option>
+                                <option value="executive">Executive Suite - $299/night</option>
+                                <option value="presidential">Presidential Suite - $499/night</option>
+                                <option value="family">Family Suite - $349/night</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" class="form-control" required>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests</label>
+                        <textarea id="specialRequests" class="form-control" rows="3" placeholder="Any special requests or additional information..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBooking">
+                        <span id="bookingBtnText">Complete Reservation</span>
+                        <div class="spinner hidden" id="bookingSpinner"></div>
+                    </button>
+                </form>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitLogin">
+                        <span id="loginBtnText">Sign In</span>
+                        <div class="spinner hidden" id="loginSpinner"></div>
+                    </button>
+                    
+                    <p class="text-center mt-2">
+                        <a href="#" style="color: var(--primary);">Forgot your password?</a>
+                    </p>
+                </form>
+                
+                <!-- Booking Status -->
+                <div id="bookingStatus" class="booking-status">
+                    <h3>Booking Status</h3>
+                    <p id="statusMessage">Your booking is being processed...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="section" id="rooms">
+        <div class="container">
+            <h2 class="section-title">Our Rooms & Suites</h2>
+            <div class="rooms-grid" id="roomsGrid">
+                <!-- Room cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-crown"></i> Aurora Grand
+                    </div>
+                    <p>Experience luxury and comfort at our premier hotel destination. We're committed to making your stay unforgettable.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#rooms">Rooms & Suites</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, City Center</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@auroragrand.com</li>
+                        <li><i class="fas fa-clock"></i> 24/7 Reception</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Aurora Grand Hotel. All rights reserved. | Privacy Policy | Terms of Service
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationMessage">Notification message</span>
+    </div>
+
+    <script>
+        // Webhook URL (to be provided later)
+        let webhookUrl = "";
+        
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const formTabs = document.querySelectorAll('.form-tab');
+        const forms = document.querySelectorAll('.form');
+        const bookingForm = document.getElementById('bookingForm');
+        const loginForm = document.getElementById('loginForm');
+        const bookingStatus = document.getElementById('bookingStatus');
+        const statusMessage = document.getElementById('statusMessage');
+        const submitBooking = document.getElementById('submitBooking');
+        const bookingBtnText = document.getElementById('bookingBtnText');
+        const bookingSpinner = document.getElementById('bookingSpinner');
+        const submitLogin = document.getElementById('submitLogin');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const loginSpinner = document.getElementById('loginSpinner');
+        const roomsGrid = document.getElementById('roomsGrid');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        // Set min date for check-in to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkIn').min = today;
+        
+        // Update check-out min date when check-in changes
+        document.getElementById('checkIn').addEventListener('change', function() {
+            document.getElementById('checkOut').min = this.value;
+        });
+        
+        // Initialize room cards
+        const rooms = [
+            {
+                id: 1,
+                name: "Deluxe Room",
+                description: "Spacious room with city view, king-sized bed, and luxury amenities.",
+                price: "$199",
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                type: "deluxe"
+            },
+            {
+                id: 2,
+                name: "Executive Suite",
+                description: "Premium suite with separate living area, workspace, and panoramic views.",
+                price: "$299",
+                image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                type: "executive"
+            },
+            {
+                id: 3,
+                name: "Presidential Suite",
+                description: "Ultimate luxury with multiple rooms, private balcony, and butler service.",
+                price: "$499",
+                image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                type: "presidential"
+            },
+            {
+                id: 4,
+                name: "Family Suite",
+                description: "Perfect for families with connecting rooms, kid-friendly amenities.",
+                price: "$349",
+                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                type: "family"
+            }
+        ];
+        
+        // Initialize the page
+        function init() {
+            // Check for saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            
+            // Create room cards
+            renderRooms();
+            
+            // Animate room cards on scroll
+            animateOnScroll();
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+        
+        // Render room cards
+        function renderRooms() {
+            roomsGrid.innerHTML = '';
+            rooms.forEach((room, index) => {
+                const roomCard = document.createElement('div');
+                roomCard.className = 'room-card';
+                roomCard.setAttribute('data-delay', index * 0.1);
+                
+                roomCard.innerHTML = `
+                    <img src="${room.image}" alt="${room.name}" class="room-img">
+                    <div class="room-content">
+                        <h3 class="room-title">${room.name}</h3>
+                        <p class="room-description">${room.description}</p>
+                        <div class="room-price">${room.price} / night</div>
+                        <button class="btn mt-2 select-room" data-room-type="${room.type}">Select Room</button>
+                    </div>
+                `;
+                
+                roomsGrid.appendChild(roomCard);
+            });
+        }
+        
+        // Animate elements on scroll
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('room-card')) {
+                            // Add delay based on data attribute
+                            const delay = entry.target.getAttribute('data-delay');
+                            setTimeout(() => {
+                                entry.target.classList.add('animated');
+                            }, delay * 1000);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.room-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+        
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Form tab switching
+            formTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const formId = tab.getAttribute('data-form');
+                    switchForm(formId);
+                });
+            });
+            
+            // Login button in header
+            loginBtn.addEventListener('click', () => {
+                switchForm('login-form');
+                // Scroll to booking section
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Booking form submission
+            bookingForm.addEventListener('submit', handleBookingSubmit);
+            
+            // Login form submission
+            loginForm.addEventListener('submit', handleLoginSubmit);
+            
+            // Room selection buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('select-room')) {
+                    const roomType = e.target.getAttribute('data-room-type');
+                    document.getElementById('roomType').value = roomType;
+                    
+                    // Scroll to booking form
+                    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Show notification
+                    showNotification('Room selected! Please complete your booking details.', 'success');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+        
+        // Toggle dark/light theme
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+        }
+        
+        // Switch between booking and login forms
+        function switchForm(formId) {
+            // Update active tab
+            formTabs.forEach(tab => {
+                if (tab.getAttribute('data-form') === formId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Show selected form
+            forms.forEach(form => {
+                if (form.id === formId) {
+                    form.classList.add('active');
+                } else {
+                    form.classList.remove('active');
+                }
+            });
+            
+            // Reset booking status
+            bookingStatus.classList.remove('active');
+        }
+        
+        // Handle booking form submission
+        async function handleBookingSubmit(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            bookingBtnText.textContent = 'Processing...';
+            bookingSpinner.classList.remove('hidden');
+            submitBooking.disabled = true;
+            
+            // Collect form data
+            const bookingData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                checkIn: document.getElementById('checkIn').value,
+                checkOut: document.getElementById('checkOut').value,
+                roomType: document.getElementById('roomType').value,
+                guests: document.getElementById('guests').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Validate dates
+            if (new Date(bookingData.checkIn) >= new Date(bookingData.checkOut)) {
+                showBookingStatus('Check-out date must be after check-in date.', 'error');
+                resetBookingButton();
+                return;
+            }
+            
+            // If webhook URL is set, send data to webhook
+            if (webhookUrl) {
+                try {
+                    const response = await sendToWebhook(bookingData, 'booking');
+                    
+                    // Show success message
+                    showBookingStatus(`Booking successful! Confirmation: #${generateConfirmationNumber()}`, 'success');
+                    
+                    // Reset form
+                    bookingForm.reset();
+                    
+                    // Show notification
+                    showNotification('Booking confirmed! Check your email for details.', 'success');
+                    
+                } catch (error) {
+                    console.error('Error sending booking data:', error);
+                    showBookingStatus('Booking submitted! Our team will contact you shortly for confirmation.', 'processing');
+                    
+                    // Show notification
+                    showNotification('Booking request received! We will confirm shortly.', 'info');
+                }
+            } else {
+                // Mock success if no webhook URL
+                setTimeout(() => {
+                    showBookingStatus(`Booking successful! Confirmation: #${generateConfirmationNumber()}`, 'success');
+                    bookingForm.reset();
+                    showNotification('Booking confirmed! Check your email for details.', 'success');
+                    resetBookingButton();
+                }, 1500);
+            }
+        }
+        
+        // Handle login form submission
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            loginBtnText.textContent = 'Signing In...';
+            loginSpinner.classList.remove('hidden');
+            submitLogin.disabled = true;
+            
+            // Collect login data
+            const loginData = {
+                email: document.getElementById('loginEmail').value,
+                password: document.getElementById('loginPassword').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // If webhook URL is set, send data to webhook
+            if (webhookUrl) {
+                try {
+                    const response = await sendToWebhook(loginData, 'login');
+                    
+                    // Show success message
+                    showNotification('Login successful! Redirecting to your dashboard...', 'success');
+                    
+                    // Reset form
+                    loginForm.reset();
+                    
+                    // Simulate redirect
+                    setTimeout(() => {
+                        window.location.href = "#";
+                    }, 2000);
+                    
+                } catch (error) {
+                    console.error('Error sending login data:', error);
+                    showNotification('Login failed. Please check your credentials.', 'error');
+                } finally {
+                    resetLoginButton();
+                }
+            } else {
+                // Mock success if no webhook URL
+                setTimeout(() => {
+                    showNotification('Login successful! Welcome back.', 'success');
+                    loginForm.reset();
+                    resetLoginButton();
+                }, 1500);
+            }
+        }
+        
+        // Send data to webhook
+        async function sendToWebhook(data, type) {
+            if (!webhookUrl) {
+                throw new Error('Webhook URL not set');
+            }
+            
+            const payload = {
+                type: type,
+                data: data,
+                source: 'Aurora Grand Hotel Website'
+            };
+            
+            const response = await fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Webhook error: ${response.status}`);
+            }
+            
+            return await response.json();
+        }
+        
+        // Set webhook URL (to be called when you provide the link)
+        function setWebhookUrl(url) {
+            webhookUrl = url;
+            console.log('Webhook URL set to:', webhookUrl);
+        }
+        
+        // Generate a random confirmation number
+        function generateConfirmationNumber() {
+            return Math.floor(100000 + Math.random() * 900000);
+        }
+        
+        // Show booking status
+        function showBookingStatus(message, type) {
+            statusMessage.textContent = message;
+            bookingStatus.className = 'booking-status active';
+            
+            // Add appropriate class based on type
+            if (type === 'success') {
+                bookingStatus.classList.add('status-success');
+            } else if (type === 'error') {
+                bookingStatus.classList.add('status-error');
+            } else {
+                bookingStatus.classList.add('status-processing');
+            }
+            
+            resetBookingButton();
+        }
+        
+        // Reset booking button state
+        function resetBookingButton() {
+            bookingBtnText.textContent = 'Complete Reservation';
+            bookingSpinner.classList.add('hidden');
+            submitBooking.disabled = false;
+        }
+        
+        // Reset login button state
+        function resetLoginButton() {
+            loginBtnText.textContent = 'Sign In';
+            loginSpinner.classList.add('hidden');
+            submitLogin.disabled = false;
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            notificationMessage.textContent = message;
+            
+            // Set color based on type
+            if (type === 'success') {
+                notification.style.backgroundColor = '#10b981';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = '#ef4444';
+            } else {
+                notification.style.backgroundColor = 'var(--primary)';
+            }
+            
+            notification.classList.add('show');
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Make setWebhookUrl available globally
+        window.setWebhookUrl = setWebhookUrl;
+        
+        // Example of how to set webhook URL (you'll call this when you provide the link)
+        // setWebhookUrl('https://your-webhook-url.com/endpoint');
+    </script>
+</body>
+</html>
